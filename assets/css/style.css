@@ -1,0 +1,234 @@
+/* Main stylesheet for the application - Tailwind CSS Compatible */
+
+/* Modal animation for member profile */
+.animate-fade-in {
+	animation: fadeInScale 220ms ease-out;
+}
+
+@keyframes fadeInScale {
+	from { opacity: 0; transform: scale(0.98); }
+	to { opacity: 1; transform: scale(1); }
+}
+
+/* Notification row read state (Tailwind compatible) */
+.notif-read {
+	background-color: #f3f4f6 !important;
+	font-weight: 400;
+}
+
+/* Public index SKSU green theme and card animations */
+.public-index .site-hero {
+	background: linear-gradient(180deg, #eafaf1 0%, #e1f6e8 60%);
+	padding: 48px 0;
+}
+.public-index .site-hero .hero-title {
+	color: #0a5f3a;
+	font-weight: 700;
+}
+.public-index .site-hero .hero-sub {
+	color: #27684a;
+}
+
+.public-index .theme-green .navbar, .public-index .navbar {
+	background-color: #0b5f3a !important;
+}
+.public-index .theme-green .navbar .navbar-brand, .public-index .theme-green .navbar .nav-link, .public-index .navbar .navbar-brand, .public-index .navbar .nav-link {
+	color: #fff !important;
+}
+
+.public-index .org-item { 
+	opacity: 0; 
+	transform: translateY(12px); 
+	transition: opacity 420ms ease, transform 420ms ease; 
+}
+.public-index .org-item.visible { 
+	opacity: 1; 
+	transform: translateY(0); 
+}
+
+.public-index .featured-carousel .carousel-item img { 
+	height: 260px; 
+	object-fit: cover; 
+	width: 100%; 
+	border-radius: 8px; 
+}
+
+/* Sidebar filters */
+.public-index .filter-sidebar { 
+	background: #fff; 
+	border-radius: 8px; 
+	padding: 16px; 
+	box-shadow: 0 6px 18px rgba(10,80,40,0.06); 
+}
+.public-index .sidebar-toggle { 
+	display: none; 
+}
+@media(max-width:991px){ 
+	.public-index .sidebar-toggle { 
+		display: inline-block; 
+	} 
+	.public-index .filter-sidebar { 
+		display: none; 
+	} 
+}
+
+/* Smart filter chips */
+.public-index .filter-chip { 
+	display: inline-block; 
+	padding: 6px 10px; 
+	border-radius: 999px; 
+	background: #e9f7ee; 
+	color: #0b5f3a; 
+	margin-right: 8px; 
+	margin-bottom: 8px; 
+	cursor: pointer; 
+	transition: transform 120ms ease; 
+}
+.public-index .filter-chip:hover { 
+	transform: translateY(-2px); 
+}
+.public-index .filter-chip.active { 
+	background: #0b5f3a; 
+	color: #fff; 
+}
+
+/* Sidebar + grid layout */
+.public-index .page-body { 
+	display: flex; 
+	gap: 24px; 
+}
+.public-index .sidebar-col { 
+	width: 280px; 
+	flex-shrink: 0; 
+}
+.public-index .content-col { 
+	flex: 1; 
+}
+.public-index .filter-sidebar { 
+	position: sticky; 
+	top: 24px; 
+}
+@media(max-width:991px){
+	.public-index .page-body { 
+		flex-direction: column; 
+	}
+	.public-index .sidebar-col { 
+		width: 100%; 
+	}
+}
+
+/* Card styles */
+.public-index .org-item .card { 
+	border-radius: 12px; 
+	overflow: hidden; 
+	transition: transform 260ms cubic-bezier(.2,.9,.2,1), box-shadow 260ms cubic-bezier(.2,.9,.2,1); 
+}
+.public-index .org-card-cover { 
+	height: 140px; 
+}
+.public-index .org-card-meta { 
+	font-size: 0.9rem; 
+	color: #3c6b4f; 
+}
+.public-index .org-item .card:hover { 
+	transform: translateY(-10px) scale(1.02); 
+	box-shadow: 0 20px 40px rgba(7,60,32,0.15); 
+}
+
+/* Rating display */
+.public-index .rating-block { 
+	opacity: 0; 
+	transform: translateY(6px); 
+	transition: opacity .36s ease, transform .36s cubic-bezier(.2,.9,.2,1); 
+}
+.public-index .org-item.rating-loaded .rating-block { 
+	opacity: 1; 
+	transform: none; 
+}
+.public-index .rating-stars { 
+	font-size: 1rem; 
+	color: #f1c40f; 
+	letter-spacing: 2px; 
+	display: inline-block; 
+}
+.public-index .rating-count { 
+	margin-left: 8px; 
+	font-size: .85rem; 
+	color: #6c757d; 
+}
+.public-index .rating-placeholder { 
+	color: #6c757d; 
+}
+
+/* Modal entrance animation */
+.public-index .modal-animate-in { 
+	animation: modalIn 260ms cubic-bezier(.2,.9,.2,1); 
+}
+@keyframes modalIn { 
+	from { 
+		opacity: 0; 
+		transform: translateY(8px) scale(0.995); 
+	} 
+	to { 
+		opacity: 1; 
+		transform: translateY(0) scale(1); 
+	} 
+}
+
+/* Footer styles */
+.public-index .public-footer { 
+	background: #072a18; 
+	color: #e8f7ef; 
+	padding: 10px 0; 
+	margin-top: 28px; 
+	width: 100%; 
+	left: 0; 
+}
+.public-index .public-footer a { 
+	color: #bfead0; 
+	text-decoration: none; 
+}
+.public-index .public-footer .footer-col h6 { 
+	color: #e8f7ef; 
+	margin-bottom: 8px; 
+}
+.public-index .public-footer .small-muted { 
+	color: #cfeedd; 
+}
+.public-index .public-footer .container { 
+	max-width: 1200px; 
+}
+
+/* Featured carousel */
+.featured-wrap { 
+	margin-bottom: 20px; 
+}
+.featured-caption { 
+	background: rgba(0,0,0,0.45); 
+	color: #fff; 
+	padding: 12px; 
+	border-radius: 8px; 
+	position: absolute; 
+	left: 20px; 
+	bottom: 20px; 
+	max-width: 60%; 
+}
+
+/* Announcement panel */
+.announcement-panel .announcement-list { 
+	overflow: hidden; 
+	transition: max-height 320ms ease; 
+}
+.announcement-panel .announcement-item { 
+	margin-bottom: 8px; 
+}
+
+/* Truncate text utility */
+.truncate-3 { 
+	display: -webkit-box; 
+	-webkit-line-clamp: 3; 
+	-webkit-box-orient: vertical; 
+	overflow: hidden; 
+}
+
+
